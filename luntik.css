@@ -1,0 +1,99 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 20%, #2a1040, #100520);
+    font-family: 'Georgia', serif;
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px; overflow-x: hidden; position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute; width: 100%; height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 10% 30%, rgba(255,180,255,0.9), transparent),
+        radial-gradient(2px 2px at 80% 10%, rgba(220,160,255,0.8), transparent),
+        radial-gradient(3px 3px at 40% 70%, rgba(255,190,240,0.7), transparent),
+        radial-gradient(1px 1px at 85% 50%, rgba(255,170,255,0.9), transparent),
+        radial-gradient(2px 2px at 25% 85%, rgba(230,150,255,0.7), transparent),
+        radial-gradient(2px 2px at 60% 35%, rgba(255,180,220,0.8), transparent);
+    animation: twinkle 4s infinite alternate;
+    pointer-events: none; z-index: 0;
+}
+@keyframes twinkle { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+
+.cloud {
+    position: absolute; border-radius: 50%; filter: blur(30px);
+    pointer-events: none; z-index: 0; opacity: 0.25;
+}
+.cloud1 { width: 250px; height: 120px; top: 5%; left: 10%; background: radial-gradient(circle, rgba(200,120,255,0.5), transparent); animation: floatCloud 14s infinite; }
+.cloud2 { width: 300px; height: 140px; bottom: 15%; right: 5%; background: radial-gradient(circle, rgba(180,100,240,0.5), transparent); animation: floatCloud 16s infinite reverse; }
+@keyframes floatCloud {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(20px,-25px); }
+    100% { transform: translate(0,0); }
+}
+
+.card {
+    position: relative; z-index: 1; max-width: 800px; width: 100%;
+    background: rgba(30, 10, 50, 0.75); backdrop-filter: blur(20px);
+    border-radius: 40px; padding: 50px 40px;
+    box-shadow: 0 0 80px rgba(200,130,255,0.4), inset 0 0 30px rgba(230,170,255,0.3);
+    border: 1px solid rgba(210,150,255,0.3);
+    color: #f2e0ff; text-align: center;
+    animation: cardGlow 3s infinite alternate;
+}
+@keyframes cardGlow {
+    0% { box-shadow: 0 0 60px rgba(180,100,255,0.3), inset 0 0 20px rgba(200,140,255,0.2); }
+    100% { box-shadow: 0 0 100px rgba(230,170,255,0.6), inset 0 0 40px rgba(255,190,255,0.4); }
+}
+
+h1 {
+    font-size: 3rem; margin-bottom: 20px;
+    background: linear-gradient(135deg, #d09eff, #a060d0, #e8b0ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; text-shadow: 0 0 20px rgba(180,100,255,0.6);
+    letter-spacing: 2px; animation: titleShine 2.5s infinite;
+}
+@keyframes titleShine {
+    0% { filter: drop-shadow(0 0 10px #d09eff); }
+    50% { filter: drop-shadow(0 0 25px #e8b0ff); }
+    100% { filter: drop-shadow(0 0 10px #d09eff); }
+}
+
+.subtitle {
+    font-size: 1.3rem; font-style: italic; color: #e0c0ff;
+    margin-bottom: 35px; text-shadow: 0 0 8px #9060b0;
+}
+
+.story {
+    text-align: left; line-height: 1.8; font-size: 1.1rem;
+    background: rgba(255,255,255,0.05); border-radius: 25px;
+    padding: 25px 30px; margin: 20px 0;
+    border: 1px dashed rgba(210,150,255,0.5);
+    text-shadow: 0 0 6px #704a90;
+}
+.story p { margin-bottom: 18px; }
+.story p:last-child { margin-bottom: 0; }
+
+.magic-line {
+    width: 120px; height: 3px;
+    background: linear-gradient(to right, transparent, #d09eff, #a870d0, transparent);
+    margin: 30px auto; border-radius: 3px;
+}
+
+.nav-links {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 30px; font-size: 1rem;
+}
+.nav-links a {
+    color: #d9a6ff; text-decoration: none;
+    font-weight: bold; transition: color 0.3s;
+}
+.nav-links a:hover { color: #fff; }
+
+@media (max-width: 600px) {
+    .card { padding: 30px 20px; }
+    h1 { font-size: 2.2rem; }
+}
